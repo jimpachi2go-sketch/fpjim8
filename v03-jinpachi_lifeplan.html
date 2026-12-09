@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜ライフプラン計算</title>
+<style>
+:root{--navy:#17324d;--blue:#2563eb;--pale:#eef4f9;--line:#d9e2ec;--ink:#243447;--muted:#667789;--green:#16794b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+header{background:var(--navy);color:white;padding:23px max(18px,calc((100% - 1120px)/2))}header h1{font-size:clamp(21px,4vw,29px);margin:0}header p{margin:3px 0 0;color:#d7e4ef;font-size:14px}
+main{max-width:1120px;margin:22px auto;padding:0 16px 45px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.95fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:17px;box-shadow:0 3px 12px #17324d08}
+h2{font-size:19px;color:var(--navy);margin:0 0 13px}h3{font-size:15px;margin:17px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:4px}input,select{width:100%;padding:10px;border:1px solid #c8d4df;border-radius:8px;font:inherit;background:white;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}
+button{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#e8eef5;color:var(--navy)}button.dark{background:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.muted,small{font-size:12px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--pale);padding:12px;border-radius:10px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:clamp(18px,3vw,24px);font-variant-numeric:tabular-nums}
+.status{padding:11px 13px;border-radius:9px;background:#f1f5f9;margin-top:12px;font-size:13px}.status.good{background:#eaf7ef;color:var(--green)}.status.warn{background:#fff3e5;color:#955000}.status.bad{background:#fff0ef;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}
+canvas{width:100%;height:250px;display:block}ul{padding-left:20px}li{margin:5px 0}
+details{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:10px}summary{font-weight:700;cursor:pointer}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(max-width:440px){.grid{grid-template-columns:1fr}.card{padding:15px}}
+@media print{body{background:white}header{padding:12px 20px}.no-print{display:none!important}main{margin:0;max-width:none}.layout{grid-template-columns:1fr 1fr}.card{box-shadow:none;break-inside:avoid}.wide{grid-column:1/-1}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所</h1><p>ライフプラン計算システム｜将来収支・資産残高シミュレーション</p></header>
+<main>
+<div class="layout">
+<section>
+<form id="form" class="card">
+<h2>1. 基本情報・収入</h2>
+<div class="grid">
+<div><label for="age">現在年齢（歳）</label><input id="age" type="number" min="18" max="100" value="40"></div>
+<div><label for="endAge">試算終了年齢（歳）</label><input id="endAge" type="number" min="age" max="110" value="90"></div>
+<div><label for="retireAge">退職予定年齢（歳）</label><input id="retireAge" type="number" min="18" max="100" value="65"></div>
+<div><label for="income">現在の年間手取り収入（円）</label><input id="income" type="number" min="0" value="4200000"></div>
+<div><label for="growth">退職前の年収変化率（年%）</label><input id="growth" type="number" min="-20" max="20" step=".1" value="0"></div>
+<div><label for="pension">退職後の年間年金手取り想定（円）</label><input id="pension" type="number" min="0" value="2200000"></div>
+<div><label for="bonus">退職金（円）</label><input id="bonus" type="number" min="0" value="10000000"></div>
+<div><label for="assets">現在の金融資産（円）</label><input id="assets" type="number" min="0" value="3000000"></div>
+</div>
+<h2 style="margin-top:22px">2. 年間支出・資金イベント</h2>
+<div class="grid">
+<div><label for="living">現在の年間生活費（円）</label><input id="living" type="number" min="0" value="3000000"></div>
+<div><label for="inflation">生活費上昇率（年%）</label><input id="inflation" type="number" min="-5" max="20" step=".1" value="1"></div>
+<div><label for="housing">住宅ローン年間返済額（円）</label><input id="housing" type="number" min="0" value="900000"></div>
+<div><label for="loanEnd">住宅ローン終了年齢（歳）</label><input id="loanEnd" type="number" min="18" max="110" value="70"></div>
+<div><label for="education">教育費年間追加額（円）</label><input id="education" type="number" min="0" value="600000"></div>
+<div><label for="eduStart">教育費開始年齢（歳）</label><input id="eduStart" type="number" min="0" max="110" value="45"></div>
+<div><label for="eduEnd">教育費終了年齢（歳）</label><input id="eduEnd" type="number" min="0" max="110" value="55"></div>
+<div><label for="eventAge">臨時支出発生年齢（歳）</label><input id="eventAge" type="number" min="0" max="110" value="60"></div>
+<div><label for="eventCost">臨時支出額（円）</label><input id="eventCost" type="number" min="0" value="2000000"></div>
+<div><label for="returnRate">資産運用の年利想定（%）</label><input id="returnRate" type="number" min="-99" max="30" step=".1" value="0"></div>
+</div>
+<p class="muted">年金額・退職金・収入変化率・運用利回りは利用者が入力する仮定値です。公的な確定額ではありません。</p>
+<div class="actions no-print"><button type="submit">ライフプランを計算</button><button type="button" class="secondary" id="save">この端末に保存</button><button type="button" class="secondary" id="load">保存データ読込</button><button type="button" class="secondary" id="reset">初期値に戻す</button></div>
+</form>
+<section class="card">
+<h2>3. 将来予測の概要</h2>
+<div class="metrics">
+<div class="metric"><span>試算終了時の資産残高</span><strong id="endAssets">—</strong></div>
+<div class="metric"><span>資産が初めてマイナスになる年齢</span><strong id="shortAge">—</strong></div>
+<div class="metric"><span>退職時の推定資産残高</span><strong id="retireAssets">—</strong></div>
+<div class="metric"><span>退職後の初年度収支</span><strong id="retireBalance">—</strong></div>
+</div>
+<div id="status" class="status">入力内容を確認してください。</div>
+<h3>金融資産残高の推移</h3><canvas id="chart" width="760" height="330"></canvas>
+</section>
+</section>
+<section>
+<section class="card">
+<h2>4. 年齢別キャッシュフロー</h2>
+<div class="muted">各年の収入・支出・年間収支・期末資産を表示します。</div>
+<div style="overflow:auto;max-height:620px;margin-top:10px"><table><thead><tr><th>年齢</th><th>収入</th><th>支出</th><th>年間収支</th><th>期末資産</th></tr></thead><tbody id="cashRows"></tbody></table></div>
+</section>
+<section class="card">
+<h2>5. 改善・確認ポイント</h2><div id="advice">計算後に表示します。</div>
+</section>
+<section class="card">
+<h2>6. 診断報告書</h2><div id="report">計算後に報告書の要約を表示します。</div>
+<div class="actions no-print"><button id="print" class="dark" type="button">印刷／PDF保存</button><button id="csv" type="button" class="secondary">年齢別データCSV</button></div>
+</section>
+<section class="card">
+<h2>7. 計算条件・注意事項</h2>
+<ul class="muted">
+<li>各年の期首資産に年間収支と運用損益を加え、退職金・臨時支出を反映します。</li>
+<li>現在年齢から試算終了年齢まで、年単位で概算します。</li>
+<li>収入は退職予定年齢未満では年率変化、退職予定年齢以降は入力された年金額とします。</li>
+<li>生活費は入力した上昇率で増加し、住宅ローン・教育費・臨時支出を追加します。</li>
+<li>税金、社会保険料の個別再計算、住宅ローン残高、配偶者収入、複数の教育イベント等は未対応です。生活費に含める項目を確認してください。</li>
+<li>運用利回りは毎年一定と仮定した参考試算で、元本や収益を保証しません。税・手数料・市場変動・インフレとの実質比較は別途検討が必要です。</li>
+<li>実際の年金見込額はねんきん定期便・ねんきんネット等で確認してください。</li>
+</ul>
+</section>
+</section>
+</div><footer class="muted" style="text-align:center;padding:12px">博多じんぱちFP事務所｜ライフプラン計算 試作版 1.0</footer>
+</main>
+<script>
+(()=>{
+const ids=['age','endAge','retireAge','income','growth','pension','bonus','assets','living','inflation','housing','loanEnd','education','eduStart','eduEnd','eventAge','eventCost','returnRate'];
+const $=id=>document.getElementById(id), val=id=>Number($(id).value), yen=x=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:0}).format(Math.round(x))+'円';
+let results=[];
+function calc(){
+ const v={};ids.forEach(id=>v[id]=val(id));
+ const errors=[];
+ ids.forEach(id=>{if(!Number.isFinite(v[id])||v[id]<0)errors.push(id+'は0以上の数値で入力してください')});
+ if(v.age<18||v.age>100)errors.push('現在年齢は18～100歳で入力してください');
+ if(v.endAge<v.age||v.endAge>110)errors.push('試算終了年齢は現在年齢以上110歳以下にしてください');
+ if(v.retireAge<v.age||v.retireAge>v.endAge)errors.push('退職予定年齢は現在年齢から試算終了年齢の範囲にしてください');
+ if(v.loanEnd<v.age||v.loanEnd>110)errors.push('住宅ローン終了年齢を確認してください');
+ if(v.eduEnd<v.eduStart)errors.push('教育費終了年齢は開始年齢以降にしてください');
+ if(v.growth>20||v.growth< -20||v.inflation>20||v.inflation< -5||v.returnRate>30||v.returnRate< -99)errors.push('変化率・利回りの範囲を確認してください');
+ if(errors.length){$('status').className='status bad';$('status').textContent=errors.join('／');return}
+ let assets=v.assets, living=v.living, rows=[], firstShort=null, retireAsset=null, retireBalance=null;
+ for(let age=v.age;age<=v.endAge;age++){
+   const retired=age>=v.retireAge;
+   const income=retired?v.pension:v.income*Math.pow(1+v.growth/100,age-v.age);
+   const baseLiving=v.living*Math.pow(1+v.inflation/100,age-v.age);
+   const housing=age<v.loanEnd?v.housing:0;
+   const education=age>=v.eduStart&&age<=v.eduEnd?v.education:0;
+   const event=age===v.eventAge?v.eventCost:0;
+   const expense=baseLiving+housing+education+event;
+   const balance=income-expense;
+   const investment=assets*(v.returnRate/100);
+   const bonus=age===v.retireAge?v.bonus:0;
+   const closing=assets+investment+balance+bonus;
+   if(firstShort===null&&closing<0)firstShort=age;
+   if(age===v.retireAge){retireAsset=closing;retireBalance=balance}
+   rows.push({age,income,expense,balance,investment,bonus,closing});
+   assets=closing;
+ }
+ results=rows;
+ $('endAssets').textContent=yen(rows[rows.length-1].closing);
+ $('shortAge').textContent=firstShort===null?'試算期間内なし':firstShort+'歳';
+ $('retireAssets').textContent=retireAsset===null?'—':yen(retireAsset);
+ $('retireBalance').textContent=retireBalance===null?'—':yen(retireBalance);
+ const negative=rows.find(r=>r.closing<0);
+ $('status').className='status '+(negative?'warn':'good');
+ $('status').textContent=negative?negative.age+'歳時点で金融資産残高がマイナスになる試算です。支出・収入・退職時期などの条件を確認してください。':'設定した条件では、試算期間内に金融資産残高はマイナスになりません。';
+ $('cashRows').innerHTML=rows.map(r=>`<tr><td>${r.age}歳</td><td>${yen(r.income)}</td><td>${yen(r.expense)}</td><td>${yen(r.balance)}</td><td>${yen(r.closing)}</td></tr>`).join('');
+ draw(rows);
+ const tips=[];
+ if(negative)tips.push('資産不足が予測される年齢より前に、生活費・退職時期・年金見込額・住居費・教育費の前提を再確認してください。');
+ if(retireBalance!==null&&retireBalance<0)tips.push('退職後初年度の収支が赤字です。退職後の生活費と年金見込額の差を確認してください。');
+ if(v.housing>0&&v.loanEnd>v.retireAge)tips.push('退職後も住宅ローン返済が続く設定です。退職後の返済負担を確認してください。');
+ if(v.education>0)tips.push('教育費は開始年齢から終了年齢まで毎年同額と仮定しています。進学段階ごとの実際の予定に置き換えると精度が上がります。');
+ tips.push('年金見込額・退職金・生活費・利回りを複数パターンで変えて、慎重ケースと標準ケースを比較してください。');
+ $('advice').innerHTML='<ul>'+tips.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ $('report').innerHTML=`<p><b>試算期間：</b>${v.age}歳～${v.endAge}歳</p><p><b>退職予定：</b>${v.retireAge}歳／退職金想定 ${yen(v.bonus)}／退職後年金手取り想定 ${yen(v.pension)}／年</p><p><b>試算終了時の資産残高：</b>${yen(rows.at(-1).closing)}</p><p><b>資産不足：</b>${firstShort===null?'試算期間内には発生しない試算です':firstShort+'歳で残高がマイナスになる試算です'}</p><p><b>主な確認事項：</b>${tips.join(' ')}</p><p class="muted">作成日：${new Date().toLocaleDateString('ja-JP')}。入力した仮定条件に基づく概算であり、将来を保証するものではありません。</p>`;
+}
+function draw(rows){
+ const c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ const vals=rows.map(r=>r.closing),min=Math.min(0,...vals),max=Math.max(1,...vals),pad={l:72,r:20,t:20,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+ ctx.strokeStyle='#d9e2ec';ctx.fillStyle='#667789';ctx.font='13px sans-serif';
+ for(let i=0;i<=4;i++){const y=pad.t+ph*i/4, value=max-(max-min)*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((value/10000).toFixed(0)+'万円',5,y+4)}
+ const zeroY=pad.t+(max/(max-min||1))*ph;ctx.strokeStyle='#b42318';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(pad.l,zeroY);ctx.lineTo(w-pad.r,zeroY);ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();rows.forEach((r,i)=>{const x=pad.l+(rows.length===1?0:i/(rows.length-1))*pw,y=pad.t+(max-r.closing)/(max-min||1)*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();
+ ctx.fillStyle='#667789';ctx.fillText(rows[0].age+'歳',pad.l,h-9);ctx.fillText(rows.at(-1).age+'歳',w-58,h-9);
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();calc()});
+$('save').addEventListener('click',()=>{const o={};ids.forEach(id=>o[id]=$(id).value);localStorage.setItem('jinpachiLifePlan',JSON.stringify(o));alert('この端末のブラウザに保存しました。')});
+$('load').addEventListener('click',()=>{try{const o=JSON.parse(localStorage.getItem('jinpachiLifePlan')||'null');if(!o){alert('保存データがありません。');return}ids.forEach(id=>{if(o[id]!==undefined)$(id).value=o[id]});calc()}catch(e){alert('保存データを読み込めませんでした。')}});
+$('reset').addEventListener('click',()=>{if(confirm('初期値に戻しますか？')){$('form').reset();calc()}});
+$('print').addEventListener('click',()=>{if(!results.length)calc();window.print()});
+$('csv').addEventListener('click',()=>{if(!results.length)calc();if(!results.length)return;const rows=[['年齢','収入','支出','年間収支','運用損益','退職金','期末資産'],...results.map(r=>[r.age,r.income,r.expense,r.balance,r.investment,r.bonus,r.closing])];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(Math.round(x)).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='jinpachi_lifeplan_cashflow.csv';a.click();URL.revokeObjectURL(a.href)});
+calc();
+})();
+</script></body></html>

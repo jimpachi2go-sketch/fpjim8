@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜個人事業主・経営者FP診断</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}header{background:#142b45;color:#fff;padding:24px max(16px,calc((100% - 1120px)/2))}header h1{margin:0 0 6px;font-size:clamp(21px,4vw,30px)}header p{margin:0;color:#d7e4f2}
+main{max-width:1120px;margin:22px auto;padding:0 16px 50px}.notice{background:#fff8e8;border:1px solid #f0d89d;padding:12px 15px;border-radius:10px;margin-bottom:16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:white;border:1px solid #dce4ed;border-radius:12px;padding:17px;box-shadow:0 2px 8px #142b450a}.panel h2{font-size:18px;margin:0 0 14px;color:#173b5c}.wide{grid-column:1/-1}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;font-size:13px;color:#4b5c70;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.btn{border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer;background:#1769aa;color:white}.btn.secondary{background:#e7edf4;color:#24384e}.btn.dark{background:#24384e}.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:#f1f6fb;border-radius:9px;padding:12px}.metric small{display:block;color:#5b6d80}.metric strong{font-size:20px;display:block;margin-top:5px;overflow-wrap:anywhere}.good{color:#137547}.warn{color:#a15a00}.bad{color:#b42318}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{padding:9px;border-bottom:1px solid #e5eaf0;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f5f8fb}
+ul{padding-left:20px}.muted{font-size:13px;color:#66778a;line-height:1.6}.result-block{margin-top:16px}.bar{height:12px;background:#e8edf3;border-radius:20px;overflow:hidden;margin:7px 0}.bar span{display:block;height:100%;background:#3184bd}
+footer{color:#66778a;font-size:12px;margin-top:20px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}}
+@media print{body{background:white}header{background:white;color:#142b45;padding:10px 0}header p{color:#333}main{margin:0;padding:0}.actions,.notice.no-print{display:none}.panel{box-shadow:none;break-inside:avoid}.grid{gap:8px}}
+</style>
+</head>
+<body>
+<header><h1>博多じんぱちFP事務所</h1><p>個人事業主・経営者向け FP診断シート</p></header>
+<main>
+<div class="notice">この診断は入力値に基づく資金計画の概算です。税額・社会保険料・融資条件・会計処理を確定するものではありません。税務申告や法律・会計専門業務の代行は行いません。</div>
+<div class="grid">
+<section class="panel">
+<h2>1. 事業の基本情報</h2>
+<div class="fields">
+<div class="field"><label for="form">事業形態</label><select id="form"><option>個人事業主</option><option>法人</option></select></div>
+<div class="field"><label for="industry">業種・事業名</label><input id="industry" placeholder="例：サービス業"></div>
+<div class="field"><label for="sales">月間売上高（円）</label><input id="sales" type="number" min="0" value="800000"></div>
+<div class="field"><label for="cost">月間仕入・変動費（円）</label><input id="cost" type="number" min="0" value="180000"></div>
+<div class="field"><label for="fixed">月間固定経費（円）</label><input id="fixed" type="number" min="0" value="250000"></div>
+<div class="field"><label for="otherIncome">事業外の月収入（円）</label><input id="otherIncome" type="number" min="0" value="0"></div>
+</div>
+</section>
+<section class="panel">
+<h2>2. 生活費と資金の分離</h2>
+<div class="fields">
+<div class="field"><label for="living">毎月の個人生活費（円）</label><input id="living" type="number" min="0" value="220000"></div>
+<div class="field"><label for="cash">事業用預金残高（円）</label><input id="cash" type="number" min="0" value="1500000"></div>
+<div class="field"><label for="personalCash">個人預貯金（円）</label><input id="personalCash" type="number" min="0" value="1000000"></div>
+<div class="field"><label for="reserveMonths">必要な事業予備月数</label><input id="reserveMonths" type="number" min="0" step="0.5" value="3"></div>
+</div>
+</section>
+<section class="panel">
+<h2>3. 税・社会保険の準備資金</h2>
+<div class="fields">
+<div class="field"><label for="taxRate">税・社会保険準備率（利益等に対する目安 %）</label><input id="taxRate" type="number" min="0" max="100" step="0.5" value="25"></div>
+<div class="field"><label for="taxReserve">現在の納税・保険準備金（円）</label><input id="taxReserve" type="number" min="0" value="300000"></div>
+</div>
+<p class="muted">準備率は利用者が設定する仮の積立率です。実際の税額・保険料率を示すものではありません。</p>
+</section>
+<section class="panel">
+<h2>4. 借入・返済</h2>
+<div class="fields">
+<div class="field"><label for="debt">借入残高（円）</label><input id="debt" type="number" min="0" value="2000000"></div>
+<div class="field"><label for="repay">毎月返済額（元本＋利息）（円）</label><input id="repay" type="number" min="0" value="50000"></div>
+<div class="field"><label for="interest">年利（%・参考）</label><input id="interest" type="number" min="0" step="0.1" value="2"></div>
+<div class="field"><label for="debtYears">残り返済年数（年）</label><input id="debtYears" type="number" min="0" step="0.5" value="4"></div>
+</div>
+</section>
+<section class="panel">
+<h2>5. 廃業・休業への備え</h2>
+<div class="fields">
+<div class="field"><label for="shutdownCost">休業・廃業時の想定一時費用（円）</label><input id="shutdownCost" type="number" min="0" value="500000"></div>
+<div class="field"><label for="personalMonths">個人生活の予備月数</label><input id="personalMonths" type="number" min="0" step="0.5" value="6"></div>
+</div>
+</section>
+<section class="panel">
+<h2>6. 将来資金計画</h2>
+<div class="fields">
+<div class="field"><label for="age">現在年齢</label><input id="age" type="number" min="15" max="100" value="45"></div>
+<div class="field"><label for="retireAge">引退・事業縮小予定年齢</label><input id="retireAge" type="number" min="15" max="100" value="65"></div>
+<div class="field"><label for="futureSave">毎月の将来資金積立（円）</label><input id="futureSave" type="number" min="0" value="30000"></div>
+<div class="field"><label for="years">試算年数</label><input id="years" type="number" min="1" max="50" value="20"></div>
+</div>
+</section>
+<section class="panel wide">
+<h2>7. 診断結果</h2>
+<div class="actions no-print"><button class="btn" id="run">診断する</button><button class="btn secondary" id="save">入力を保存</button><button class="btn secondary" id="load">保存データを読込</button><button class="btn secondary" id="csv">CSV出力</button><button class="btn dark" id="print">印刷・PDF保存</button><button class="btn secondary" id="reset">初期値に戻す</button></div>
+<div id="output" aria-live="polite"><p class="muted">入力内容を確認し「診断する」を押してください。</p></div>
+</section>
+</div>
+<footer>博多じんぱちFP事務所｜本シートは相談準備・資金状況の見える化を目的とする参考資料です。入力データはこのブラウザ内に保存できます。</footer>
+</main>
+<script>
+const ids=['form','industry','sales','cost','fixed','otherIncome','living','cash','personalCash','reserveMonths','taxRate','taxReserve','debt','repay','interest','debtYears','shutdownCost','personalMonths','age','retireAge','futureSave','years'];
+const el=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number(el(id).value)||0);
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const pct=n=>(Number.isFinite(n)?n:0).toFixed(1)+'%';
+let latest=null;
+function calculate(){
+ const sales=num('sales'),cost=num('cost'),fixed=num('fixed'),living=num('living');
+ const gross=sales-cost,profit=gross-fixed,repay=num('repay'),other=num('otherIncome');
+ const operatingCash=profit+other-repay;
+ const taxRate=num('taxRate')/100,taxMonthly=Math.max(0,profit)*taxRate;
+ const reserveNeed=(fixed+repay)*num('reserveMonths');
+ const personalNeed=living*num('personalMonths');
+ const businessGap=Math.max(0,reserveNeed-num('cash'));
+ const personalGap=Math.max(0,personalNeed-num('personalCash'));
+ const taxGap=Math.max(0,taxMonthly*3-num('taxReserve'));
+ const debt=num('debt'),interestMonthly=debt*num('interest')/100/12;
+ const principalPart=Math.max(0,repay-interestMonthly);
+ const debtMonths=principalPart>0?debt/principalPart:null;
+ const years=Math.min(50,Math.max(1,num('years'))),save=num('futureSave'),future=save*12*years;
+ const retirementYears=Math.max(0,num('retireAge')-num('age'));
+ const warnings=[];
+ if(gross<0)warnings.push('仕入・変動費が売上高を上回っています。売価・原価・売上計上を確認してください。');
+ if(profit<0)warnings.push('月間の事業利益が赤字です。固定費・変動費・売上構成を分けて確認してください。');
+ if(operatingCash<0)warnings.push('返済後の月間資金収支がマイナスです。資金繰り表で入出金時期を確認してください。');
+ if(businessGap>0)warnings.push('事業予備資金が設定目標に届いていません。');
+ if(personalGap>0)warnings.push('個人生活予備資金が設定目標に届いていません。');
+ if(taxGap>0)warnings.push('税・社会保険の準備金が、設定率による3か月分の目安を下回っています。');
+ if(debt>0&&principalPart<=0)warnings.push('毎月返済額が概算利息以下です。返済条件・金利・返済方式を金融機関資料で確認してください。');
+ if(num('age')>num('retireAge'))warnings.push('引退予定年齢が現在年齢より前です。将来計画の年齢設定を確認してください。');
+ const status=operatingCash>=0?'当月の返済後資金収支はプラス': '当月の返済後資金収支はマイナス';
+ const ratio=sales>0?profit/sales*100:0;
+ latest={sales,cost,fixed,living,gross,profit,operatingCash,taxMonthly,reserveNeed,personalNeed,businessGap,personalGap,taxGap,debt,interestMonthly,principalPart,debtMonths,future,years,retirementYears,ratio,warnings};
+ el('output').innerHTML=`
+ <div class="results">
+ <div class="metric"><small>月間粗利益</small><strong>${yen(gross)}</strong></div>
+ <div class="metric"><small>月間事業利益（簡易）</small><strong class="${profit>=0?'good':'bad'}">${yen(profit)}</strong></div>
+ <div class="metric"><small>返済後の月間資金収支</small><strong class="${operatingCash>=0?'good':'bad'}">${yen(operatingCash)}</strong></div>
+ <div class="metric"><small>利益率</small><strong>${pct(ratio)}</strong></div>
+ </div>
+ <div class="result-block"><h3>資金準備の目安</h3>
+ <table><tr><th>項目</th><th>目標・目安</th><th>不足額</th></tr>
+ <tr><td>事業予備資金</td><td>${yen(reserveNeed)}</td><td>${yen(businessGap)}</td></tr>
+ <tr><td>個人生活予備資金</td><td>${yen(personalNeed)}</td><td>${yen(personalGap)}</td></tr>
+ <tr><td>税・社会保険準備（3か月分の仮目安）</td><td>${yen(taxMonthly*3)}</td><td>${yen(taxGap)}</td></tr></table></div>
+ <div class="result-block"><h3>借入・返済の確認</h3>
+ <p>月利息の単純概算：<b>${yen(interestMonthly)}</b> ／ 元本返済相当：<b>${yen(principalPart)}</b></p>
+ <p>現在の返済額が続くと仮定した単純な残高÷元本返済額：<b>${debtMonths===null?'算出不可':(debtMonths/12).toFixed(1)+'年'}</b></p>
+ <p class="muted">実際の返済期間は元利均等・元金均等・返済日・金利変動・手数料等で異なります。</p></div>
+ <div class="result-block"><h3>将来資金の積立</h3>
+ <p>${years}年間の積立元本見込：<b>${yen(future)}</b>（運用益・税・物価変動を含まない単純合計）</p>
+ <p>引退・事業縮小予定まで：<b>${retirementYears}年</b></p></div>
+ <div class="result-block"><h3>確認・改善候補</h3><ul>${warnings.length?warnings.map(x=>'<li class="warn">'+x+'</li>').join(''):'<li class="good">入力値の範囲では、上記の簡易チェックに該当する警告はありません。安全性を保証するものではありません。</li>'}</ul>
+ <p>次に確認する資料：直近12か月の月次試算表・通帳/入出金明細・借入返済予定表・税/社会保険の通知・事業と個人の口座区分。</p></div>
+ <p class="muted">計算上の「事業利益」は売上－変動費－固定経費の簡易値です。減価償却、専従者給与、役員報酬、消費税、所得税・法人税、社会保険料、売掛/買掛、在庫、設備投資、季節変動等は反映していません。法人の場合、個人生活費と法人資金を混同せず、役員報酬等を別途確認してください。</p>`;
+}
+function values(){return Object.fromEntries(ids.map(id=>[id,el(id).value]));}
+function apply(data){ids.forEach(id=>{if(data[id]!==undefined)el(id).value=data[id];});}
+el('run').onclick=calculate;
+el('save').onclick=()=>{localStorage.setItem('jinpachi_business_fp_v1',JSON.stringify(values()));alert('このブラウザに保存しました。');};
+el('load').onclick=()=>{const s=localStorage.getItem('jinpachi_business_fp_v1');if(!s){alert('保存データがありません。');return;}try{apply(JSON.parse(s));calculate();alert('保存データを読み込みました。');}catch(e){alert('保存データを読み込めませんでした。');}};
+el('reset').onclick=()=>{if(!confirm('入力値を初期値に戻しますか？'))return;location.reload();};
+el('print').onclick=()=>{if(!latest)calculate();window.print();};
+el('csv').onclick=()=>{if(!latest)calculate();const rows=[['項目','値'],['事業形態',el('form').value],['業種・事業名',el('industry').value],['月間売上',latest.sales],['月間変動費',latest.cost],['月間固定経費',latest.fixed],['月間粗利益',latest.gross],['月間事業利益（簡易）',latest.profit],['返済後月間資金収支',latest.operatingCash],['事業予備資金目標',latest.reserveNeed],['事業予備資金不足',latest.businessGap],['個人生活予備資金目標',latest.personalNeed],['個人生活予備資金不足',latest.personalGap],['税・社会保険準備不足（仮目安）',latest.taxGap],['借入残高',latest.debt],['将来積立元本見込',latest.future]];
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='jinpachi_business_fp_diagnosis.csv';a.click();URL.revokeObjectURL(url);};
+calculate();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜資産形成診断</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;color:#202938;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}header{background:#17324d;color:white;padding:22px max(16px,calc((100% - 1100px)/2))}
+header h1{font-size:1.35rem;margin:0 0 5px}header p{margin:0;color:#d7e3ef;font-size:.9rem}
+main{max-width:1100px;margin:20px auto;padding:0 14px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:white;border:1px solid #dce2e8;border-radius:12px;padding:16px;box-shadow:0 2px 8px #172b3a0a}
+h2{font-size:1.05rem;margin:0 0 13px;color:#17324d}h3{font-size:.95rem;margin:15px 0 8px}
+label{display:block;font-size:.88rem;margin:10px 0 4px;color:#465365}
+input,select{width:100%;padding:10px;border:1px solid #c8d1db;border-radius:7px;font:inherit;background:white}
+small,.muted{color:#667487;font-size:.82rem}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;background:#1d567f;color:white}
+button.secondary{background:#e7edf2;color:#24384b}button.warn{background:#7b4c37}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.kpi{background:#f1f5f8;padding:12px;border-radius:8px}.kpi span{display:block;color:#667487;font-size:.78rem}.kpi strong{font-size:1.15rem;display:block;margin-top:4px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:8px;border-bottom:1px solid #e3e8ed;text-align:right}th:first-child,td:first-child{text-align:left}
+.bar{height:13px;background:#e7edf2;border-radius:10px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:#3b789c}
+.notice{background:#fff8e8;border-left:4px solid #d39a31;padding:11px;border-radius:5px;font-size:.86rem;line-height:1.6}
+.good{color:#176c4b}.bad{color:#a33c32}.scenario{margin:8px 0;padding:10px;border:1px solid #e0e6eb;border-radius:8px}
+canvas{width:100%;height:230px;display:block}
+footer{font-size:.8rem;color:#667487;line-height:1.7;margin-top:18px}
+@media(max-width:520px){.row{grid-template-columns:1fr}header{padding:18px 15px}}
+@media print{body{background:white}header{background:white;color:#111;padding:0 0 12px}header p{color:#333}main{margin:0;padding:0;max-width:none}.actions{display:none}.card{box-shadow:none;break-inside:avoid}.grid{gap:8px}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所｜資産形成診断</h1><p>保有資産・負債・積立計画を整理し、将来資産を複数シナリオで試算します。</p></header>
+<main>
+<div class="grid">
+<section class="card"><h2>1. 現在の金融資産</h2>
+<div id="assets"></div>
+<label>その他の金融資産（円）</label><input id="other" type="number" min="0" step="10000" value="0">
+<label>負債残高（住宅ローン・自動車ローン等、円）</label><input id="debt" type="number" min="0" step="10000" value="0">
+<p class="muted">評価額は入力日時点の概算で構いません。自宅・不動産などは金融資産に含めません。</p>
+</section>
+<section class="card"><h2>2. 積立・運用の前提</h2>
+<label>毎月の積立額（円）</label><input id="monthly" type="number" min="0" step="1000" value="30000">
+<div class="row"><div><label>積立期間（年）</label><input id="years" type="number" min="1" max="60" value="20"></div><div><label>毎月積立のタイミング</label><select id="timing"><option value="end">月末積立</option><option value="begin">月初積立</option></select></div></div>
+<label>試算する利回り（年率・％）</label><div class="row"><div><input id="bear" type="number" step=".1" value="0"></div><div><input id="base" type="number" step=".1" value="3"></div></div><div class="row"><small>弱気シナリオ</small><small>標準シナリオ</small></div>
+<label>強気シナリオ（年率・％）</label><input id="bull" type="number" step=".1" value="5">
+<p class="muted">利回りは仮定値です。マイナス利回りも入力できます。</p>
+</section>
+<section class="card"><h2>3. 目的・リスクの自己確認</h2>
+<label>主な資産形成の目的</label><select id="goal"><option>老後資金</option><option>住宅・住み替え</option><option>教育資金</option><option>事業・独立資金</option><option>目的を限定しない資産形成</option></select>
+<label>資金を使う予定までの期間</label><select id="horizon"><option>3年以内</option><option>3～5年</option><option>5～10年</option><option>10年以上</option></select>
+<label>一時的な評価額の下落について</label><select id="risk"><option>元本割れをできるだけ避けたい</option><option>5％程度の下落なら受け止められる</option><option>10～20％程度の下落を想定できる</option><option>20％を超える下落も理解している</option><option>まだ判断できない</option></select>
+<label>すぐ使える資金の必要性</label><select id="liquidity"><option>高い（生活費等を優先）</option><option>中程度</option><option>低い（当面使う予定がない）</option></select>
+<p class="muted">回答は本人の考えを整理するためのものです。適合性判定や金融商品の推奨には使用しません。</p>
+</section>
+</div>
+<div class="actions">
+<button onclick="calculate()">診断・再計算</button><button class="secondary" onclick="saveData()">入力内容を保存</button><button class="secondary" onclick="loadData()">保存内容を読込</button><button class="secondary" onclick="downloadCSV()">CSV出力</button><button class="secondary" onclick="window.print()">印刷・PDF保存</button><button class="warn" onclick="resetAll()">初期化</button>
+</div>
+<section class="card"><h2>4. 現在の資産状況</h2><div class="kpis" id="summary"></div><div id="allocation"></div></section>
+<section class="card" style="margin-top:14px"><h2>5. 将来資産のシナリオ試算</h2><div class="grid" id="scenarios"></div><canvas id="chart" width="900" height="260" aria-label="将来資産シナリオグラフ"></canvas><p class="muted">初期資産を含む将来残高の試算。元本と運用収益を分けて表示します。</p></section>
+<section class="card" style="margin-top:14px"><h2>6. 診断コメント・確認事項</h2><div id="comments"></div></section>
+<section class="card" style="margin-top:14px"><h2>7. 年次試算表（標準シナリオ）</h2><div style="overflow-x:auto"><table><thead><tr><th>経過年</th><th>年末資産</th><th>累計元本</th><th>運用損益</th></tr></thead><tbody id="yearRows"></tbody></table></div></section>
+<footer>【試算上の注意】年率利回りを一定とし、月複利・指定タイミングの積立として概算しています。税金、手数料、インフレ、為替変動、市場価格の変動、分配金・配当の扱いは反映していません。実際の運用成果を保証するものではありません。入力データはこのブラウザ内に保存され、事務所には自動送信されません。個別商品の選定・売買判断は本診断の対象外です。</footer>
+</main>
+<script>
+const assetDefs=[['cash','預貯金'],['jp','国内株式'],['foreign','外国株式'],['fund','投資信託'],['bond','債券']];
+const assetRoot=document.getElementById('assets');
+assetDefs.forEach(([id,name])=>{const l=document.createElement('label');l.textContent=name+'（円）';const i=document.createElement('input');i.type='number';i.min='0';i.step='10000';i.value=id==='cash'?'1000000':'0';i.id=id;assetRoot.append(l,i)});
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const num=id=>Number(document.getElementById(id).value||0);
+let last=null;
+function getData(){const a={};assetDefs.forEach(([id])=>a[id]=num(id));a.other=num('other');return {a,debt:num('debt'),monthly:num('monthly'),years:num('years'),timing:document.getElementById('timing').value,rates:[num('bear'),num('base'),num('bull')],goal:document.getElementById('goal').value,horizon:document.getElementById('horizon').value,risk:document.getElementById('risk').value,liquidity:document.getElementById('liquidity').value}}
+function future(principal,pmt,annual,years,timing){const m=years*12,r=Math.pow(1+annual/100,1/12)-1;let bal=principal,paid=principal;const rows=[];for(let k=1;k<=m;k++){if(timing==='begin'){bal+=pmt;paid+=pmt}bal*=1+r;if(timing==='end'){bal+=pmt;paid+=pmt}if(k%12===0)rows.push({year:k/12,balance:bal,paid,profit:bal-paid})}return {balance:bal,paid,profit:bal-paid,rows}}
+function calculate(){const d=getData(),total=Object.values(d.a).reduce((s,v)=>s+v,0),net=total-d.debt;
+if(Object.values(d.a).some(v=>v<0)||d.debt<0||d.monthly<0||d.years<1||d.years>60||d.rates.some(v=>v<=-100)||!Number.isInteger(d.years)){alert('入力値を確認してください。資産・負債・積立額は0以上、期間は1～60年、利回りは-100％超で入力してください。');return}
+const names={bear:'弱気',base:'標準',bull:'強気'},results=d.rates.map((r,i)=>({name:names[['bear','base','bull'][i]],rate:r,...future(total,d.monthly,r,d.years,d.timing)}));last={d,total,net,results};
+document.getElementById('summary').innerHTML=[['金融資産合計',yen(total)],['負債残高',yen(d.debt)],['純金融資産',yen(net)],['毎月積立',yen(d.monthly)]].map(x=>`<div class="kpi"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+const parts=[...assetDefs.map(([id,n])=>[n,d.a[id]]),['その他',d.a.other]].filter(x=>x[1]>0);
+document.getElementById('allocation').innerHTML=parts.length?'<h3>資産構成</h3>'+parts.map(([n,v])=>`<div style="display:grid;grid-template-columns:105px 1fr 110px;gap:8px;align-items:center;margin:8px 0;font-size:.85rem"><span>${n}</span><div class="bar"><i style="width:${total?Math.max(0,v/total*100):0}%"></i></div><span style="text-align:right">${yen(v)}（${total?(v/total*100).toFixed(1):0}%）</span></div>`).join(''):'<p>資産額を入力してください。</p>';
+document.getElementById('scenarios').innerHTML=results.map(x=>`<div class="scenario"><strong>${x.name}（年率${x.rate}%）</strong><div class="kpi"><span>将来残高</span><strong>${yen(x.balance)}</strong></div><p>累計元本：${yen(x.paid)}<br>運用損益：<b class="${x.profit>=0?'good':'bad'}">${yen(x.profit)}</b></p></div>`).join('');
+const base=results[1];document.getElementById('yearRows').innerHTML=base.rows.map(x=>`<tr><td>${x.year}年</td><td>${yen(x.balance)}</td><td>${yen(x.paid)}</td><td>${yen(x.profit)}</td></tr>`).join('');
+const comments=[];if(net<0)comments.push('負債が金融資産を上回っています。まず負債の金利・返済条件と生活予備資金を確認してください。');if(total===0)comments.push('金融資産が未入力です。預貯金などの残高を入力すると試算精度が上がります。');if(d.liquidity.startsWith('高い'))comments.push('すぐ使う資金の必要性が高い回答です。運用に回す金額と生活予備資金を分けて考えてください。');if(d.horizon==='3年以内'||d.horizon==='3～5年')comments.push('資金使用までの期間が比較的短いため、価格変動による不足リスクに注意してください。');if(d.risk.includes('避けたい'))comments.push('元本割れを避けたい意向が示されています。想定利回りだけでなく、元本変動の可能性を確認してください。');if(d.risk.includes('判断できない'))comments.push('許容できる損失額が未整理です。金額ベースで下落時の対応を考えることが次の課題です。');if(parts.length>=2&&Math.max(...parts.map(x=>x[1]))/Math.max(1,total)>.8)comments.push('入力資産の80％超が一つの分類に集中しています。集中の理由・換金性・価格変動を確認してください。');comments.push(`目的は「${d.goal}」、使用予定まで「${d.horizon}」です。目的に必要な時期と金額を先に整理してください。`);comments.push('資産配分の適正比率は、年齢・収入安定性・負債・目的・損失許容度等を確認せず一律には判定できません。');
+document.getElementById('comments').innerHTML=comments.map(x=>`<p>・${x}</p>`).join('');draw(results); }
+function draw(results){const c=document.getElementById('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const max=Math.max(1,...results.flatMap(x=>x.rows.map(y=>y.balance)));ctx.strokeStyle='#dce3e9';ctx.lineWidth=1;for(let j=0;j<=4;j++){const y=20+(h-45)*j/4;ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(w-15,y);ctx.stroke();ctx.fillStyle='#526170';ctx.fillText(Math.round(max*(1-j/4)/10000).toLocaleString()+'万円',2,y+4)}const strokes=['#9b6b43','#28749b','#36805d'];results.forEach((r,i)=>{ctx.beginPath();r.rows.forEach((p,k)=>{const x=45+(w-65)*k/Math.max(1,r.rows.length-1),y=h-25-(h-45)*p.balance/max;k?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=strokes[i];ctx.lineWidth=3;ctx.stroke()});ctx.fillStyle='#334';ctx.fillText('経過年数 →',w-95,h-5)}
+function saveData(){localStorage.setItem('jinpachi_asset_v1',JSON.stringify(getData()));alert('このブラウザに保存しました。事務所には送信されません。')}
+function loadData(){const raw=localStorage.getItem('jinpachi_asset_v1');if(!raw){alert('保存データがありません。');return}const d=JSON.parse(raw);assetDefs.forEach(([id])=>document.getElementById(id).value=d.a[id]??0);document.getElementById('other').value=d.a.other??0;['debt','monthly','years','timing','goal','horizon','risk','liquidity'].forEach(k=>document.getElementById(k).value=d[k]);['bear','base','bull'].forEach((k,i)=>document.getElementById(k).value=d.rates[i]);calculate()}
+function downloadCSV(){if(!last)calculate();if(!last)return;const {d,results}=last;const rows=[['項目','金額・値'],...assetDefs.map(([id,n])=>[n,d.a[id]]),['その他',d.a.other],['負債',d.debt],['毎月積立',d.monthly],['期間（年）',d.years],...results.map(x=>[x.name+'年率',x.rate]),...results.map(x=>[x.name+'将来残高',Math.round(x.balance)]),...results.map(x=>[x.name+'累計元本',Math.round(x.paid)]),...results.map(x=>[x.name+'運用損益',Math.round(x.profit)])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='じんぱち資産形成診断.csv';a.click();URL.revokeObjectURL(a.href)}
+function resetAll(){if(!confirm('入力内容を初期化しますか？'))return;assetDefs.forEach(([id])=>document.getElementById(id).value=id==='cash'?1000000:0);['other','debt','monthly'].forEach(id=>document.getElementById(id).value=id==='monthly'?30000:0);document.getElementById('years').value=20;document.getElementById('bear').value=0;document.getElementById('base').value=3;document.getElementById('bull').value=5;calculate()}
+calculate();
+</script></body></html>

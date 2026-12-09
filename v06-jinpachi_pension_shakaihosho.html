@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜年金・社会保障診断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#243142;font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}header{background:#17324d;color:#fff;padding:22px max(16px,calc((100% - 1080px)/2)}h1{font-size:1.35rem;margin:0 0 5px}header p{margin:0;color:#dce7f0;font-size:.9rem}main{max-width:1080px;margin:20px auto;padding:0 14px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{background:#fff;border:1px solid #dce3e9;border-radius:12px;padding:16px;margin-bottom:14px}h2{font-size:1.05rem;color:#17324d;margin:0 0 12px}h3{font-size:.94rem;margin:15px 0 8px}label{display:block;font-size:.86rem;color:#4a5868;margin:9px 0 4px}input,select{width:100%;padding:9px;border:1px solid #c9d3dc;border-radius:7px;font:inherit;background:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.muted,small{font-size:.8rem;color:#6a7785}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button{border:0;border-radius:8px;padding:10px 14px;background:#1d567f;color:#fff;font:inherit;cursor:pointer}button.secondary{background:#e7edf2;color:#24384b}button.warn{background:#80503b}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.kpi{background:#f0f4f7;border-radius:8px;padding:11px}.kpi span{display:block;color:#667487;font-size:.78rem}.kpi strong{display:block;margin-top:4px;font-size:1.1rem;overflow-wrap:anywhere}.notice{background:#fff8e9;border-left:4px solid #d19a39;padding:11px;border-radius:5px;font-size:.85rem;line-height:1.6}.checkrow{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid #edf0f2}.checkrow input{width:auto;margin-top:4px}.checkrow label{margin:0;flex:1}.status{padding:10px;border-radius:7px;background:#f1f5f8;margin:8px 0}table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:8px;border-bottom:1px solid #e3e8ed;text-align:right}th:first-child,td:first-child{text-align:left}footer{font-size:.8rem;line-height:1.7;color:#687584;margin-top:18px}@media(max-width:520px){.row{grid-template-columns:1fr}header{padding:18px 15px}}@media print{body{background:white}header{background:white;color:#111;padding:0 0 12px}header p{color:#333}main{margin:0;padding:0}.actions{display:none}.card{break-inside:avoid;box-shadow:none}}
+</style></head><body>
+<header><h1>博多じんぱちFP事務所｜年金・社会保障診断</h1><p>老齢年金の概算、退職後の収支、公的保障の確認状況を整理するための参考ツールです。</p></header>
+<main>
+<div class="grid">
+<section class="card"><h2>1. 基本情報</h2>
+<div class="row"><div><label>現在の年齢</label><input id="age" type="number" min="18" max="100" value="40"></div><div><label>年金受給開始予定年齢</label><input id="start" type="number" min="60" max="75" value="65"></div></div>
+<label>現在の就業状況</label><select id="work"><option>会社員・公務員</option><option>自営業・フリーランス</option><option>パート・短時間勤務</option><option>無職・退職済み</option><option>その他</option></select>
+<label>加入制度の状況</label><select id="system"><option>厚生年金と国民年金の期間がある</option><option>主に厚生年金</option><option>主に国民年金</option><option>不明・確認中</option></select>
+<label>ねんきん定期便・ねんきんネットの確認</label><select id="record"><option>最新情報を確認済み</option><option>古い情報のみ確認</option><option>未確認</option></select>
+</section>
+<section class="card"><h2>2. 老齢年金の概算入力</h2>
+<label>公的資料に記載された年金見込額（年額・円）</label><input id="official" type="number" min="0" step="10000" value="0">
+<p class="muted">ねんきん定期便・ねんきんネット等の見込額があれば入力してください。未入力の場合は下の簡易仮定で参考計算します。</p>
+<div class="row"><div><label>国民年金の納付・加入月数（最大480）</label><input id="months" type="number" min="0" max="480" value="240"></div><div><label>厚生年金の加入年数</label><input id="employeeYears" type="number" min="0" max="60" value="15"></div></div>
+<label>厚生年金加入期間の平均標準報酬月額（円・概算）</label><input id="salary" type="number" min="0" step="10000" value="300000">
+<label>年金以外の退職後年間収入（円）</label><input id="otherIncome" type="number" min="0" step="10000" value="0">
+<label>退職後の年間生活費見込（円）</label><input id="expense" type="number" min="0" step="10000" value="3000000">
+</section>
+<section class="card"><h2>3. 世帯・追加条件</h2>
+<label>配偶者の年齢（該当しない場合0）</label><input id="spouseAge" type="number" min="0" max="110" value="38">
+<label>配偶者の年金見込年額（円・不明なら0）</label><input id="spousePension" type="number" min="0" step="10000" value="0">
+<label>退職後に取り崩せる金融資産（円）</label><input id="assets" type="number" min="0" step="10000" value="10000000">
+<label>試算する期間（年）</label><input id="period" type="number" min="1" max="40" value="25">
+<label>公的年金・社会保障について知りたいこと</label><select id="focus"><option>老後の生活費が足りるか</option><option>退職・再雇用後の収入変化</option><option>遺族年金・障害年金</option><option>医療・介護の自己負担</option><option>保険料・税金の負担</option></select>
+</section></div>
+<section class="card"><h2>4. 公的保障の確認チェック</h2><p class="muted">該当する項目の確認が済んだらチェックしてください。制度の対象可否は個別要件の確認が必要です。</p><div id="checks"></div></section>
+<div class="actions"><button onclick="calculate()">診断・再計算</button><button class="secondary" onclick="saveData()">入力内容を保存</button><button class="secondary" onclick="loadData()">保存内容を読込</button><button class="secondary" onclick="csv()">CSV出力</button><button class="secondary" onclick="print()">印刷・PDF保存</button><button class="warn" onclick="resetAll()">初期化</button></div>
+<section class="card"><h2>5. 年金・退職後収支の診断</h2><div class="kpis" id="summary"></div><div id="result"></div></section>
+<section class="card"><h2>6. 年齢別の簡易資産推移</h2><div style="overflow-x:auto"><table><thead><tr><th>年齢</th><th>年間年金等収入</th><th>年間支出</th><th>年間収支</th><th>期末資産</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>【重要】年金額の簡易計算は制度改正・加入記録・報酬履歴・免除期間・加給年金・振替加算・在職老齢年金・繰上げ繰下げ等を反映しない概算です。国民年金満額相当額は仮の基準値（年額約83万円）を用いた簡易計算であり、年度ごとに改定されます。厚生年金は報酬比例部分を単純化した概算です。実際の受給額は日本年金機構の「ねんきん定期便」「ねんきんネット」等で確認してください。税・社会保険料、医療・介護の個別負担額は計算していません。入力内容はこのブラウザ内に保存され、事務所へ自動送信されません。</footer>
+</main>
+<script>
+const checkItems=['ねんきん定期便またはねんきんネットの加入記録・見込額','国民年金の未納・免除・追納期間','厚生年金の加入期間・標準報酬記録','配偶者の年金見込額・加入記録','在職老齢年金・退職後の働き方','遺族年金・障害年金の受給要件','高額療養費制度・医療費負担','介護保険・介護サービスの負担','健康保険の任意継続・国民健康保険','住民税・所得税・社会保険料の退職後負担'];
+const checkRoot=document.getElementById('checks');checkItems.forEach((t,i)=>{const d=document.createElement('div');d.className='checkrow';d.innerHTML=`<input type="checkbox" id="ck${i}"><label for="ck${i}">${t}</label>`;checkRoot.append(d)});
+const $=id=>document.getElementById(id),n=id=>Number($(id).value||0),yen=x=>Math.round(x).toLocaleString('ja-JP')+'円';let last=null;
+function collect(){return {fields:Object.fromEntries(['age','start','work','system','record','official','months','employeeYears','salary','otherIncome','expense','spouseAge','spousePension','assets','period','focus'].map(k=>[k,$(k).value])),checks:checkItems.map((_,i)=>$('ck'+i).checked)}}
+function calculate(){const d=collect(),f=d.fields,age=n('age'),start=n('start'),period=n('period');if(age<18||age>100||start<60||start>75||start<age||period<1||period>40||n('months')>480||Object.entries(f).filter(([k])=>['official','months','employeeYears','salary','otherIncome','expense','spouseAge','spousePension','assets'].includes(k)).some(([,v])=>Number(v)<0)){alert('年齢・期間・金額の入力を確認してください。受給開始年齢は現在年齢以上にしてください。');return}
+const basicAnnual=830000*Math.min(480,n('months'))/480;const earningsAnnual=n('salary')*n('employeeYears')*12*0.005481;const rough=basicAnnual+earningsAnnual;const own=n('official')>0?n('official'):rough;const household=own+n('spousePension')+n('otherIncome');const gap=household-n('expense');let balance=n('assets');const rows=[];for(let i=0;i<period;i++){const a=age+i,receives=a>=start;const income=(receives?own:0)+(receives?n('spousePension'):0)+n('otherIncome');const expense=n('expense');const net=income-expense;balance+=net;rows.push({age:a,income,expense,net,balance})}
+last={d,own,rough,household,gap,rows};
+$('summary').innerHTML=[['本人の年金年額（概算）',yen(own)],['配偶者年金・その他収入',yen(n('spousePension')+n('otherIncome'))],['退職後世帯収入（年額）',yen(household)],['年間生活費見込',yen(n('expense'))],['年金開始後の年間収支',yen(gap)],['試算終了時の資産残高',yen(balance)]].map(x=>`<div class="kpi"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+let msg=[];if(n('official')>0)msg.push('公的資料に記載された本人年金見込額を使用しています。資料の受給開始年齢・金額の前提を確認してください。');else msg.push('本人年金額は簡易仮定による概算です。実際の加入記録・報酬履歴を反映していません。ねんきんネット等の見込額への置換を推奨します。');if(gap<0)msg.push('年金開始後の世帯収入が入力生活費を下回る試算です。支出見直し、就労収入、資産取り崩し計画を検討してください。');else msg.push('入力条件では年金開始後の年間収支は黒字です。ただし税・社会保険料・医療介護費等は別途確認が必要です。');if(f.record!=='最新情報を確認済み')msg.push('最新の年金記録を確認してください。転職・未納・免除・標準報酬の記録誤り等が見込額に影響します。');const done=d.checks.filter(Boolean).length;msg.push(`公的保障の確認チェック：${done}/${checkItems.length}項目。未確認項目は退職前に確認してください。`);msg.push('この試算は年金制度の受給権や個別給付額を判定するものではありません。');$('result').innerHTML=msg.map(x=>`<div class="status">${x}</div>`).join('');
+$('rows').innerHTML=rows.map(x=>`<tr><td>${x.age}歳</td><td>${yen(x.income)}</td><td>${yen(x.expense)}</td><td>${yen(x.net)}</td><td>${yen(x.balance)}</td></tr>`).join('')}
+function saveData(){localStorage.setItem('jinpachi_pension_v1',JSON.stringify(collect()));alert('このブラウザに保存しました。外部送信はしていません。')}
+function loadData(){const s=localStorage.getItem('jinpachi_pension_v1');if(!s){alert('保存データがありません。');return}const d=JSON.parse(s);Object.entries(d.fields).forEach(([k,v])=>$(k).value=v);d.checks.forEach((v,i)=>$('ck'+i).checked=v);calculate()}
+function csv(){if(!last)calculate();if(!last)return;const rows=[['年齢','年間収入','年間支出','年間収支','期末資産'],...last.rows.map(x=>[x.age,x.income,x.expense,x.net,Math.round(x.balance)])];const s='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='じんぱち年金社会保障診断.csv';a.click();URL.revokeObjectURL(a.href)}
+function resetAll(){if(!confirm('入力内容を初期化しますか？'))return;location.reload()}
+calculate();
+</script></body></html>

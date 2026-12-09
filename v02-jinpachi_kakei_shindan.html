@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜じんぱち家計診断</title>
+<style>
+:root{--navy:#17324d;--blue:#2563eb;--pale:#eef4f9;--line:#d9e2ec;--ink:#243447;--muted:#667789;--good:#16794b;--warn:#a45a00;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px max(18px,calc((100% - 1100px)/2))}
+header h1{font-size:clamp(21px,4vw,30px);margin:0 0 4px}header p{margin:0;color:#d7e4ef;font-size:14px}
+main{max-width:1100px;margin:22px auto;padding:0 16px 48px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 3px 12px #17324d0a;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 14px;color:var(--navy)}h3{font-size:15px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
+input,select{width:100%;border:1px solid #c8d4df;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}
+small,.muted{color:var(--muted);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8eef5;color:var(--navy)}button.dark{background:var(--navy)}button:hover{filter:brightness(.96)}
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--pale);border-radius:10px;padding:13px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:clamp(19px,3vw,25px);font-variant-numeric:tabular-nums}
+.status{padding:11px 13px;border-radius:9px;background:#f1f5f9;margin-top:12px;font-size:13px}
+.status.good{background:#eaf7ef;color:var(--good)}.status.warn{background:#fff5e8;color:var(--warn)}.status.bad{background:#fff0ef;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:650}
+canvas{width:100%;height:230px;display:block}
+.bar{height:10px;background:#e8eef5;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#3977b8}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.card{padding:15px}}
+@media print{body{background:white}header{padding:14px 20px}.no-print,form .actions{display:none!important}main{margin:0;max-width:none}.layout{grid-template-columns:1fr 1fr}.card{box-shadow:none;break-inside:avoid;border-color:#bbb}.print-break{break-before:page}}
+</style>
+</head>
+<body>
+<header>
+  <h1>博多じんぱちFP事務所</h1>
+  <p>じんぱち家計診断｜家計の現状把握・改善計画</p>
+</header>
+<main>
+  <div class="layout">
+    <section>
+      <form id="form" class="card">
+        <h2>1. 家計情報の入力</h2>
+        <div class="grid">
+          <div><label for="household">世帯人数</label><select id="household"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div><label for="period">入力期間</label><select id="period"><option value="monthly" selected>月額</option><option value="yearly">年額</option></select></div>
+          <div><label for="income">手取り収入（円）</label><input id="income" type="number" min="0" step="1" value="350000" required></div>
+          <div><label for="housing">住居費（円）</label><input id="housing" type="number" min="0" step="1" value="85000"></div>
+          <div><label for="food">食費（円）</label><input id="food" type="number" min="0" step="1" value="60000"></div>
+          <div><label for="utilities">光熱・水道費（円）</label><input id="utilities" type="number" min="0" step="1" value="25000"></div>
+          <div><label for="insurance">保険料（円）</label><input id="insurance" type="number" min="0" step="1" value="20000"></div>
+          <div><label for="communication">通信費（円）</label><input id="communication" type="number" min="0" step="1" value="12000"></div>
+          <div><label for="transport">交通・自動車費（円）</label><input id="transport" type="number" min="0" step="1" value="20000"></div>
+          <div><label for="education">教育・子育て費（円）</label><input id="education" type="number" min="0" step="1" value="10000"></div>
+          <div><label for="debt">借入返済（円）</label><input id="debt" type="number" min="0" step="1" value="20000"></div>
+          <div><label for="other">その他生活費（円）</label><input id="other" type="number" min="0" step="1" value="50000"></div>
+          <div><label for="saving">実際の貯蓄額（円）</label><input id="saving" type="number" min="0" step="1" value="30000"></div>
+          <div><label for="assets">現在の預貯金残高（円）</label><input id="assets" type="number" min="0" step="1" value="1200000"></div>
+        </div>
+        <div class="actions no-print">
+          <button type="submit">診断・再計算</button>
+          <button type="button" class="secondary" id="save">この端末に保存</button>
+          <button type="button" class="secondary" id="load">保存データを読込</button>
+          <button type="button" class="secondary" id="reset">初期値に戻す</button>
+        </div>
+        <p class="muted">入力値はこのブラウザ内で処理します。保存機能はこの端末のブラウザ内保存であり、事務所への送信・顧客管理は行いません。</p>
+      </form>
+      <section class="card">
+        <h2>2. 家計診断結果</h2>
+        <div class="metric-grid">
+          <div class="metric"><span>月間手取り収入</span><strong id="mIncome">—</strong></div>
+          <div class="metric"><span>月間支出合計</span><strong id="mExpense">—</strong></div>
+          <div class="metric"><span>月間収支（理論値）</span><strong id="mBalance">—</strong></div>
+          <div class="metric"><span>年間収支（理論値）</span><strong id="mAnnual">—</strong></div>
+          <div class="metric"><span>実際の貯蓄率</span><strong id="mRate">—</strong></div>
+          <div class="metric"><span>預貯金で賄える月数</span><strong id="mMonths">—</strong></div>
+        </div>
+        <div id="alert" class="status">入力値を確認してください。</div>
+        <h3>支出の内訳</h3>
+        <canvas id="chart" width="700" height="300" aria-label="支出内訳グラフ"></canvas>
+        <div id="breakdown"></div>
+      </section>
+    </section>
+    <section>
+      <section class="card">
+        <h2>3. 改善ポイント</h2>
+        <div id="advice"><p class="muted">診断すると改善候補が表示されます。</p></div>
+      </section>
+      <section class="card">
+        <h2>4. 貯蓄シミュレーション</h2>
+        <div class="grid">
+          <div><label for="monthlySave">毎月の積立額（円）</label><input id="monthlySave" type="number" min="0" value="30000"></div>
+          <div><label for="years">積立期間（年）</label><input id="years" type="number" min="1" max="60" value="10"></div>
+          <div><label for="rate">年利想定（%）</label><input id="rate" type="number" min="-99" max="100" step="0.1" value="0"></div>
+        </div>
+        <div class="actions no-print"><button type="button" id="simulate">試算する</button></div>
+        <div class="metric-grid" style="margin-top:12px">
+          <div class="metric"><span>積立元本</span><strong id="principal">—</strong></div>
+          <div class="metric"><span>試算結果</span><strong id="future">—</strong></div>
+        </div>
+        <p class="muted">毎月末積立・月複利の単純試算です。税金、手数料、価格変動、インフレは考慮していません。年利は予測・保証ではありません。</p>
+      </section>
+      <section class="card">
+        <h2>5. 診断報告・納品</h2>
+        <div id="reportText">診断を実行すると、ここに報告書の要約が作成されます。</div>
+        <div class="actions no-print">
+          <button type="button" id="print" class="dark">報告書を印刷／PDF保存</button>
+          <button type="button" id="csv" class="secondary">入力・診断結果をCSV出力</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>6. ご利用上の注意</h2>
+        <ul class="muted">
+          <li>本診断は入力された情報に基づく家計整理・概算試算です。</li>
+          <li>住居費や保険料などの適正水準を一律に断定しません。</li>
+          <li>入力されていない税金、臨時支出、賞与、資産・負債等は結果に反映されません。</li>
+          <li>投資成果、将来の年金額、税額、保険給付等を保証するものではありません。</li>
+          <li>税務・法律・投資助言・保険募集等の資格や登録を要する業務は、対応範囲を確認して専門家へ連携します。</li>
+        </ul>
+      </section>
+    </section>
+  </div>
+  <footer>博多じんぱちFP事務所｜家計診断 試作版 1.0</footer>
+</main>
+<script>
+(() => {
+ const ids=['household','period','income','housing','food','utilities','insurance','communication','transport','education','debt','other','saving','assets'];
+ const names={housing:'住居費',food:'食費',utilities:'光熱・水道費',insurance:'保険料',communication:'通信費',transport:'交通・自動車費',education:'教育・子育て費',debt:'借入返済',other:'その他生活費'};
+ const expenseIds=Object.keys(names);
+ const yen=n=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:0}).format(Math.round(n||0))+'円';
+ const num=id=>{const el=document.getElementById(id);return el.value===''?NaN:Number(el.value)};
+ let last=null;
+ function values(){const v={};ids.forEach(id=>v[id]=id==='period'||id==='household'?document.getElementById(id).value:num(id));return v}
+ function normalize(v){const f=v.period==='yearly'?1/12:1;return {income:v.income*f,expenses:Object.fromEntries(expenseIds.map(k=>[k,v[k]*f])),saving:v.saving*f,assets:v.assets,household:v.household,raw:v}}
+ function drawChart(parts){
+  const c=document.getElementById('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+  const entries=Object.entries(parts).filter(x=>x[1]>0),total=entries.reduce((s,x)=>s+x[1],0);
+  if(!total){ctx.fillStyle='#667789';ctx.font='18px sans-serif';ctx.fillText('支出データがありません',20,45);return}
+  const colors=['#3977b8','#e39b35','#4b9b78','#8c6bb1','#d16c72','#6d91a8','#a6a64c','#8b8178','#4b9ca0'];
+  let start=-Math.PI/2;const cx=150,cy=145,r=105;
+  entries.forEach(([k,v],i)=>{const end=start+v/total*Math.PI*2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();start=end});
+  ctx.font='14px sans-serif';entries.forEach(([k,v],i)=>{const y=30+i*27;ctx.fillStyle=colors[i%colors.length];ctx.fillRect(300,y-11,13,13);ctx.fillStyle='#243447';ctx.fillText(names[k]+' '+yen(v)+' ('+(v/total*100).toFixed(1)+'%)',322,y)});
+ }
+ function diagnose(){
+  const v=values(),n=normalize(v),exp=Object.values(n.expenses).reduce((a,b)=>a+b,0),balance=n.income-exp,rate=n.income>0?n.saving/n.income*100:NaN;
+  const invalid=ids.filter(id=>!['household','period'].includes(id)&&(!Number.isFinite(v[id])||v[id]<0));
+  const warnings=[];
+  if(invalid.length)warnings.push('未入力または負数の項目があります：'+invalid.join('、'));
+  if(n.income===0)warnings.push('収入が0円です。収支率は計算できません。');
+  if(n.saving>Math.max(0,balance)+1)warnings.push('入力された貯蓄額が、入力項目から計算した収支を上回っています。賞与・別収入・支出漏れ等を確認してください。');
+  if(balance<0)warnings.push('入力項目上、毎月の収支が赤字です。');
+  if(balance>=0&&n.saving<balance-1)warnings.push('理論上の収支と実際の貯蓄額に差があります。臨時支出・未入力項目を確認してください。');
+  document.getElementById('mIncome').textContent=yen(n.income);
+  document.getElementById('mExpense').textContent=yen(exp);
+  const b=document.getElementById('mBalance');b.textContent=yen(balance);b.style.color=balance<0?'#b42318':'#16794b';
+  document.getElementById('mAnnual').textContent=yen(balance*12);
+  document.getElementById('mRate').textContent=Number.isFinite(rate)?rate.toFixed(1)+'%':'算出不可';
+  const months=exp>0?n.assets/exp:NaN;document.getElementById('mMonths').textContent=Number.isFinite(months)?months.toFixed(1)+'か月':'算出不可';
+  const alert=document.getElementById('alert');alert.className='status '+(invalid.length||balance<0||warnings.length?'warn':'good');alert.textContent=warnings.length?warnings.join(' / '):'入力項目の範囲では、収支に大きな不整合は検出されませんでした。';
+  drawChart(n.expenses);
+  document.getElementById('breakdown').innerHTML='<table><thead><tr><th>支出項目</th><th>月額換算</th><th>構成比</th></tr></thead><tbody>'+expenseIds.map(k=>'<tr><td>'+names[k]+'</td><td>'+yen(n.expenses[k])+'</td><td>'+(exp?((n.expenses[k]/exp)*100).toFixed(1)+'%':'—')+'</td></tr>').join('')+'<tr><th>合計</th><th>'+yen(exp)+'</th><th>100%</th></tr></tbody></table>';
+  const tips=[];
+  if(balance<0)tips.push('赤字の原因を、固定費・変動費・臨時支出に分けて確認してください。まず支出の記録と未入力項目の補完が必要です。');
+  if(n.expenses.housing>n.income*.3)tips.push('住居費の負担が収入の30%を超えています。住宅ローン・家賃・管理費等を含むか確認し、契約条件や住居費全体を点検しましょう。これは一律の適正基準ではなく確認の目安です。');
+  if(n.expenses.insurance>n.income*.1)tips.push('保険料が手取り収入の10%を超えています。保障内容、公的保障、重複契約を確認しましょう。割合だけで解約・変更を判断しないでください。');
+  if(n.income>0&&n.saving/n.income<.1)tips.push('実際の貯蓄率は10%未満です。まず少額でも継続できる積立額を設定し、臨時支出を含む年間収支を確認しましょう。10%は参考目安です。');
+  if(n.assets<exp*3)tips.push('現在の預貯金は入力支出の3か月分未満です。収入の安定性や家族構成に応じて、生活予備資金の確保を検討してください。');
+  if(!tips.length)tips.push('現状の入力値では、特定の費目を直ちに削減すべきとは判断できません。年間支出、臨時費用、将来予定も確認して改善余地を探しましょう。');
+  tips.push('「その他生活費」の内訳を確認すると、見落としている定期支出や年払い支出を発見しやすくなります。');
+  document.getElementById('advice').innerHTML='<ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+  last={v,n,exp,balance,rate,warnings,tips};
+  document.getElementById('reportText').innerHTML='<p><b>診断概要：</b>月間手取り収入 '+yen(n.income)+'、入力された月間支出 '+yen(exp)+'、差引収支 '+yen(balance)+'。</p><p><b>実際の貯蓄額：</b>'+yen(n.saving)+'（貯蓄率 '+(Number.isFinite(rate)?rate.toFixed(1)+'%':'算出不可')+'）。</p><p><b>確認事項：</b>'+ (warnings.length?warnings.join(' / '):'入力値の範囲で大きな不整合は検出されませんでした。')+'</p><p><b>改善候補：</b>'+tips.join(' ')+'</p><p class="muted">作成日：'+new Date().toLocaleDateString('ja-JP')+'／入力値に基づく概算。未入力項目は反映されていません。</p>';
+  simulate();
+ }
+ function simulate(){
+  const p=num('monthlySave'),years=num('years'),annual=num('rate');
+  if(!Number.isFinite(p)||p<0||!Number.isFinite(years)||years<1||years>60||!Number.isFinite(annual)||annual<=-100){document.getElementById('future').textContent='入力確認';return}
+  const months=Math.round(years*12),r=Math.pow(1+annual/100,1/12)-1;
+  let future=0;for(let i=0;i<months;i++)future=(future+p)*(1+r);
+  document.getElementById('principal').textContent=yen(p*months);
+  document.getElementById('future').textContent=yen(future);
+ }
+ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();diagnose()});
+ document.getElementById('simulate').addEventListener('click',simulate);
+ document.getElementById('save').addEventListener('click',()=>{localStorage.setItem('jinpachiHousehold',JSON.stringify(values()));alert('この端末のブラウザに保存しました。')});
+ document.getElementById('load').addEventListener('click',()=>{const s=localStorage.getItem('jinpachiHousehold');if(!s){alert('保存データがありません。');return}try{const v=JSON.parse(s);ids.forEach(id=>{if(v[id]!==undefined)document.getElementById(id).value=v[id]});diagnose()}catch(e){alert('保存データを読み込めませんでした。')}});
+ document.getElementById('reset').addEventListener('click',()=>{if(!confirm('入力値を初期値に戻しますか？'))return;document.getElementById('form').reset();diagnose()});
+ document.getElementById('print').addEventListener('click',()=>{if(!last)diagnose();window.print()});
+ document.getElementById('csv').addEventListener('click',()=>{if(!last)diagnose();const rows=[['項目','値'],...ids.map(id=>[id,document.getElementById(id).value]),['月間支出合計',last.exp],['月間収支',last.balance],['年間収支',last.balance*12],['実際の貯蓄率',last.rate]];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='jinpachi_kakei_shindan.csv';a.click();URL.revokeObjectURL(a.href)});
+ diagnose();
+})();
+</script>
+</body>
+</html>
